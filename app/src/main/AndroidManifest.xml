@@ -6,13 +6,8 @@
         </intent>
     </queries>
     <application android:allowBackup="false" android:label="AI Graphics Engine" android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false">
-        <activity android:name=".MainActivity" android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-        <activity android:name=".GameManagerActivity" android:label="AI Graphics Game Manager" android:exported="true">
+        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".GameManagerActivity" android:label="AI Graphics Engine" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
