@@ -23,16 +23,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Extract project source archive
-        run: |
-          mkdir -p /tmp/aige
-          unzip -q source/AI-Graphics-Engine-v0.5.0-source.zip -d /tmp/aige
-          test -f /tmp/aige/AIGraphicsEngine/app/src/main/java/com/aigraphics/engine/MainActivity.java
       - name: Build debug and release APKs
-        working-directory: /tmp/aige/AIGraphicsEngine
         run: gradle --no-daemon clean assembleDebug assembleRelease
       - name: Verify APKs
-        working-directory: /tmp/aige/AIGraphicsEngine
         run: |
           test -s app/build/outputs/apk/debug/app-debug.apk
           test -s app/build/outputs/apk/release/app-release-unsigned.apk
@@ -41,7 +34,7 @@ jobs:
         with:
           name: AI-Graphics-Engine-0.5.0-APK
           path: |
-            /tmp/aige/AIGraphicsEngine/app/build/outputs/apk/debug/app-debug.apk
-            /tmp/aige/AIGraphicsEngine/app/build/outputs/apk/release/app-release-unsigned.apk
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/release/app-release-unsigned.apk
           if-no-files-found: error
           retention-days: 14
